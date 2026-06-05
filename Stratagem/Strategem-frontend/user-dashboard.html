@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrataGem | Investor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/user-dashboard.css">
+    <link rel="stylesheet" href="css/algo-trading.css">
+</head>
+<body class="flex h-screen overflow-hidden bg-gray-50">
+
+    <!-- Sidebar -->
+    <div class="w-64 bg-gradient-to-b from-[var(--green-2)] to-[#007a65] text-white flex flex-col p-4">
+        <div class="text-3xl font-bold text-white mb-8 border-b border-green-300/30 pb-4">
+            StrataGem <span class="text-sm font-light block text-green-100">Investor View</span>
+        </div>
+        <nav class="flex-grow space-y-2">
+            <a href="#" id="nav-dashboard" class="sidebar-link flex items-center p-3 rounded-lg active" onclick="showModule('dashboard')">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 10h18M3 14h18m-9-4v8m-7-8h7m-7 8h7"></path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="#" id="nav-explore" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('explore')">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                Explore Market
+            </a>
+            <a href="#" id="nav-orders" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('orders')">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 
+                    002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0h6m-6 
+                    0a2 2 0 002 2h2a2 2 0 002-2v-3a2 2 0 
+                    00-2-2h-2a2 2 0 00-2 2v3z"></path>
+                </svg>
+                Place Order
+            </a>
+            <a href="#" id="nav-history" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('history')">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 
+                    0 9 9 0 0118 0z"></path>
+                </svg>
+                History & P&L
+            </a>
+
+            <!-- ===== ALGO TRADING NAV ITEM (NEW) ===== -->
+            <a href="#" id="nav-algo" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('algo')">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2M12 3v4m0 0l-2-2m2 2l2-2"></path>
+                </svg>
+                Algo Studio
+                <span class="ml-auto text-xs bg-yellow-400 text-gray-900 font-bold px-1.5 py-0.5 rounded-full">AI</span>
+            </a>
+        </nav>
+        
+        <!-- Logout -->
+        <div class="mt-8 pt-4 border-t border-green-300/30">
+            <button onclick="handleLogout()" class="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-2 px-4 rounded-lg transition duration-150 backdrop-blur-sm">
+                Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white shadow-md p-4 flex justify-between items-center z-10">
+            <h1 id="page-title" class="text-2xl font-semibold text-gray-800">Dashboard</h1>
+            <div class="text-sm text-gray-500">Welcome, <span id="user-id-display" class="font-medium text-green-600">...</span></div>
+        </header>
+        
+        <main class="flex-1 overflow-x-hidden overflow-y-auto custom-scroll p-6 bg-gray-50">
+            
+            <!-- 1. DASHBOARD MODULE -->
+            <div id="dashboard-module" class="module-content space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-yellow-500">
+                        <div class="text-sm font-medium text-gray-500">Wallet Cash Balance</div>
+                        <div id="wallet-balance" class="text-3xl font-bold text-gray-900 mt-1">₹ 0.00</div>
+                        <p class="text-xs text-gray-500 mt-2">Available for trading.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-blue-500">
+                        <div class="text-sm font-medium text-gray-500">Portfolio Value</div>
+                        <div id="portfolio-value" class="text-3xl font-bold text-gray-900 mt-1">₹ 0.00</div>
+                        <p class="text-xs text-gray-500 mt-2">Current market value.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-green-500">
+                        <div class="text-sm font-medium text-gray-500">Unrealized P&L</div>
+                        <div id="unrealized-pl" class="text-3xl font-bold text-gray-900 mt-1">₹ 0.00</div>
+                        <p class="text-xs text-gray-500 mt-2">On held positions.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-700">My Stock Portfolio (Holdings)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Symbol</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Avg Buy Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Current Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Value</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unrealized P&L</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolio-body" class="bg-white divide-y divide-gray-200">
+                                <tr><td colspan="7" class="px-6 py-4 text-center text-gray-400">Loading portfolio data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. EXPLORE MODULE -->
+            <div id="explore-module" class="module-content hidden space-y-8">
+                <h2 class="text-2xl font-semibold text-gray-800">Explore Market Opportunities</h2>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow flex space-x-4">
+                    <input id="market-search" type="text" oninput="filterStocks()" placeholder="Search by name, symbol, or sector..." class="flex-1 p-3 border border-gray-300 rounded-lg text-sm">
+                    <select id="market-sort" onchange="filterStocks()" class="p-3 border border-gray-300 rounded-lg text-sm bg-white">
+                        <option value="default">Sort: Default</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="sector_asc">Sector: A-Z</option>
+                    </select>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Symbol</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sector</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Change %</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="explore-stock-body" class="bg-white divide-y divide-gray-200">
+                                <tr><td colspan="6" class="px-6 py-4 text-center text-gray-400">Loading stock data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Chart container for stock price trends -->
+                <div id="chart-container" class="hidden bg-white p-6 rounded-xl card-shadow">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold text-gray-700">30-Day Price Trend - <span id="chart-symbol" class="text-[var(--green-1)]"></span></h3>
+                        <button onclick="closeChart()" class="text-gray-500 hover:text-gray-700 font-bold text-lg">✕</button>
+                    </div>
+                    <div class="relative" style="height: 400px;">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                    <div id="chart-loading" class="text-center text-gray-500 py-8">Loading chart data...</div>
+                </div>
+            </div>
+
+            <!-- 3. ORDER PLACEMENT MODULE -->
+            <div id="orders-module" class="module-content hidden space-y-8">
+                <h2 class="text-3xl font-bold text-gray-800 border-b pb-4">Place New Order</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-4 bg-yellow-50 border-2 border-yellow-200 rounded-lg">
+                        <p class="text-sm text-gray-500">Available Cash</p>
+                        <p id="order-cash-balance" class="text-xl font-bold text-yellow-700 mt-1">₹ 0.00</p>
+                    </div>
+                    <div class="p-4 bg-teal-50 border-2 border-teal-200 rounded-lg">
+                        <p class="text-sm text-gray-500">Shares Owned (Selected)</p>
+                        <p id="owned-shares" class="text-xl font-bold text-teal-700 mt-1">0</p>
+                    </div>
+                    <div class="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                        <p class="text-sm text-gray-500">Estimated Cost</p>
+                        <p id="estimated-cost" class="text-xl font-bold text-blue-700 mt-1">₹ 0.00</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-white p-8 rounded-xl card-shadow">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Stock Details</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="stock-symbol" class="block text-sm font-medium text-gray-700 mb-1">Stock Symbol</label>
+                                <input type="text" id="stock-symbol" oninput="fetchStockDetails(this.value)" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Enter symbol (e.g., TCS)" required>
+                            </div>
+                            <div id="stock-details-card" class="p-4 bg-gray-100 rounded-lg border hidden">
+                                <p class="text-lg font-bold" id="company-name">--</p>
+                                <p class="text-sm text-gray-600">Sector: <span id="company-sector">--</span></p>
+                                <p class="text-xl mt-2 font-extrabold text-blue-600">Current Price: <span id="current-price">₹ 0.00</span></p>
+                            </div>
+                            <p id="stock-message" class="text-sm text-red-500 hidden">Please enter a valid stock symbol.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Order Parameters</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="order-quantity" class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                                <input type="number" id="order-quantity" oninput="calculateCost()" min="1" class="w-full p-3 border border-gray-300 rounded-lg" value="1" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Order Type</label>
+                                <div class="flex space-x-4">
+                                    <button id="buy-btn" type="button" class="flex-1 p-3 order-btn-buy text-white font-semibold rounded-lg shadow-md transition hover:opacity-90" onclick="setOrderType('BUY')">BUY</button>
+                                    <button id="sell-btn" type="button" class="flex-1 p-3 order-btn-sell text-white font-semibold rounded-lg shadow-md transition hover:opacity-90" onclick="setOrderType('SELL')">SELL</button>
+                                </div>
+                                <input type="hidden" id="order-type" value="BUY">
+                            </div>
+                            <button id="submit-order-btn" onclick="submitOrder()" class="w-full p-4 text-white font-bold rounded-lg shadow-xl transition hover:opacity-90 mt-6 order-btn-buy">Place BUY Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. HISTORY MODULE -->
+            <div id="history-module" class="module-content hidden space-y-6">
+                <h2 class="text-2xl font-semibold text-gray-800">Transaction History & Realized P&L</h2>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-purple-500">
+                    <div class="text-sm font-medium text-gray-500">Realized Profit/Loss</div>
+                    <div id="realized-pl" class="text-3xl font-bold mt-1">₹ 0.00</div> 
+                    <p class="text-xs text-gray-500 mt-2">Net P&L from closed positions.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-700">Past Orders & Transactions</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Exec. Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body" class="bg-white divide-y divide-gray-200">
+                                <tr><td colspan="7" class="px-6 py-4 text-center text-gray-400">Transaction data loads here...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 5. ALGO TRADING MODULE (NEW) ===== -->
+            <div id="algo-module" class="module-content hidden space-y-6">
+
+                <!-- Header Banner -->
+                <div class="algo-header-banner rounded-2xl p-6 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Algo Studio</h2>
+                        <p class="text-green-100 text-sm mt-1">Train AI models · Backtest strategies · Validate before deploying</p>
+                    </div>
+                    <div class="algo-ai-badge">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        AI Powered
+                    </div>
+                </div>
+
+                <!-- Config Panel + Results Side-by-side -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+                    <!-- LEFT: Configuration Panel -->
+                    <div class="xl:col-span-1 space-y-4">
+                        <div class="bg-white rounded-xl card-shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-700 mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-[var(--green-1)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                                Strategy Config
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="algo-label">Symbol / Index</label>
+                                    <input type="text" id="algo-symbol" value="^NSEI" placeholder="e.g. ^NSEI, TCS.NS, RELIANCE.NS" class="algo-input">
+                                    <p class="text-xs text-gray-400 mt-1">Use Yahoo Finance format (e.g. ^NSEI for NIFTY 50)</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="algo-label">Start Date</label>
+                                        <input type="date" id="algo-start-date" value="2020-01-01" class="algo-input">
+                                    </div>
+                                    <div>
+                                        <label class="algo-label">End Date</label>
+                                        <input type="date" id="algo-end-date" class="algo-input">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="algo-label">ML Model</label>
+                                    <select id="algo-model" class="algo-input">
+                                        <option value="random_forest">Random Forest</option>
+                                        <option value="gradient_boosting">Gradient Boosting</option>
+                                        <option value="neural_network">Neural Network (MLP)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="algo-label">Technical Indicators</label>
+                                    <div class="grid grid-cols-2 gap-2 mt-1">
+                                        <label class="algo-checkbox-label"><input type="checkbox" id="ind-rsi" checked class="algo-checkbox"> RSI</label>
+                                        <label class="algo-checkbox-label"><input type="checkbox" id="ind-macd" checked class="algo-checkbox"> MACD</label>
+                                        <label class="algo-checkbox-label"><input type="checkbox" id="ind-sma" checked class="algo-checkbox"> SMA</label>
+                                        <label class="algo-checkbox-label"><input type="checkbox" id="ind-ema" class="algo-checkbox"> EMA</label>
+                                        <label class="algo-checkbox-label"><input type="checkbox" id="ind-bb" class="algo-checkbox"> Bollinger Bands</label>
+                                        <label class="algo-checkbox-label"><input type="checkbox" id="ind-vol" checked class="algo-checkbox"> Volatility</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="algo-label">Initial Capital (₹)</label>
+                                    <input type="number" id="algo-capital" value="100000" min="10000" step="10000" class="algo-input">
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="space-y-2 pt-2">
+                                    <button onclick="runAlgoAction('backtest')" id="btn-backtest" class="w-full algo-btn-primary">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        Run Backtest
+                                    </button>
+                                    <button onclick="runAlgoAction('train')" id="btn-train" class="w-full algo-btn-secondary">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                                        Train Model
+                                    </button>
+                                    <button onclick="runAlgoAction('validate')" id="btn-validate" class="w-full algo-btn-outline">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        Validate Strategy
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Results Panel -->
+                    <div class="xl:col-span-2 space-y-4">
+
+                        <!-- Status Bar -->
+                        <div id="algo-status-bar" class="hidden algo-status-bar">
+                            <div class="algo-spinner"></div>
+                            <span id="algo-status-text">Running backtest...</span>
+                        </div>
+
+                        <!-- Error Alert -->
+                        <div id="algo-error-box" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 text-red-700 text-sm flex items-start gap-3">
+                            <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span id="algo-error-text"></span>
+                        </div>
+
+                        <!-- Results (hidden until run) -->
+                        <div id="algo-results" class="hidden space-y-4">
+
+                            <!-- Metric Cards -->
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                <div class="algo-metric-card border-l-4 border-[var(--green-1)]">
+                                    <div class="algo-metric-label">Total Return</div>
+                                    <div id="metric-return" class="algo-metric-value">--</div>
+                                </div>
+                                <div class="algo-metric-card border-l-4 border-blue-500">
+                                    <div class="algo-metric-label">Sharpe Ratio</div>
+                                    <div id="metric-sharpe" class="algo-metric-value">--</div>
+                                </div>
+                                <div class="algo-metric-card border-l-4 border-red-500">
+                                    <div class="algo-metric-label">Max Drawdown</div>
+                                    <div id="metric-drawdown" class="algo-metric-value">--</div>
+                                </div>
+                                <div class="algo-metric-card border-l-4 border-yellow-500">
+                                    <div class="algo-metric-label">Win Rate</div>
+                                    <div id="metric-winrate" class="algo-metric-value">--</div>
+                                </div>
+                                <div class="algo-metric-card border-l-4 border-purple-500">
+                                    <div class="algo-metric-label">Total Trades</div>
+                                    <div id="metric-trades" class="algo-metric-value">--</div>
+                                </div>
+                                <div class="algo-metric-card border-l-4 border-teal-500">
+                                    <div class="algo-metric-label">Final Capital</div>
+                                    <div id="metric-capital" class="algo-metric-value">--</div>
+                                </div>
+                            </div>
+
+                            <!-- Equity Curve Chart -->
+                            <div class="bg-white rounded-xl card-shadow p-5">
+                                <h4 class="text-base font-semibold text-gray-700 mb-3">Equity Curve</h4>
+                                <div class="relative" style="height:280px">
+                                    <canvas id="algo-equity-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Validation / Overfitting Warning -->
+                            <div id="algo-validation-panel" class="hidden bg-white rounded-xl card-shadow p-5">
+                                <h4 class="text-base font-semibold text-gray-700 mb-3 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    Validation Results
+                                </h4>
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wider">Training Performance</p>
+                                        <div class="space-y-1 text-sm">
+                                            <div class="flex justify-between"><span class="text-gray-600">Return</span><span id="val-train-return" class="font-semibold">--</span></div>
+                                            <div class="flex justify-between"><span class="text-gray-600">Sharpe</span><span id="val-train-sharpe" class="font-semibold">--</span></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-2 font-medium uppercase tracking-wider">Validation Performance</p>
+                                        <div class="space-y-1 text-sm">
+                                            <div class="flex justify-between"><span class="text-gray-600">Return</span><span id="val-val-return" class="font-semibold">--</span></div>
+                                            <div class="flex justify-between"><span class="text-gray-600">Sharpe</span><span id="val-val-sharpe" class="font-semibold">--</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="algo-overfit-badge" class="hidden algo-warning-badge">
+                                    ⚠️ High Overfitting Risk — Validation performance significantly worse than training.
+                                </div>
+                                <div id="algo-good-badge" class="hidden algo-success-badge">
+                                    ✅ Strategy Robust — Validation performance is consistent with training.
+                                </div>
+                            </div>
+
+                            <!-- Signal Table -->
+                            <div class="bg-white rounded-xl card-shadow p-5">
+                                <h4 class="text-base font-semibold text-gray-700 mb-3">Recent Trading Signals</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full text-sm">
+                                        <thead>
+                                            <tr class="border-b">
+                                                <th class="pb-2 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                                                <th class="pb-2 text-left text-xs font-medium text-gray-500 uppercase">Close</th>
+                                                <th class="pb-2 text-left text-xs font-medium text-gray-500 uppercase">Signal</th>
+                                                <th class="pb-2 text-left text-xs font-medium text-gray-500 uppercase">Daily Return</th>
+                                                <th class="pb-2 text-left text-xs font-medium text-gray-500 uppercase">Portfolio Value</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="algo-signal-body" class="divide-y divide-gray-100">
+                                            <tr><td colspan="5" class="py-4 text-center text-gray-400">No signals yet.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Placeholder when idle -->
+                        <div id="algo-placeholder" class="bg-white rounded-xl card-shadow p-12 text-center text-gray-400">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2M12 3v4"/>
+                            </svg>
+                            <p class="font-medium">Configure your strategy and click <strong>Run Backtest</strong> to get started.</p>
+                            <p class="text-sm mt-1">Requires Python & algo_engine.py on the server.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- ===== END ALGO MODULE ===== -->
+
+        </main>
+    </div>
+
+    <div id="message-box" class="fixed top-0 right-0 m-4 p-4 text-white rounded-lg shadow-xl hidden" style="z-index: 100;"></div>
+
+    <script src="javascript/user.js"></script>
+    <script src="javascript/algo-trading.js"></script>
+</body>
+</html>

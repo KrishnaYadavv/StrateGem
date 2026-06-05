@@ -1,0 +1,35 @@
+:root {
+    --green-1: #00b894;
+    --green-2: #00a37a;
+    --soft-green: #ecfff7;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --radius: 12px;
+    --shadow: 0 12px 36px rgba(0,0,0,0.08);
+    --link-green: #0aa36f;
+}
+body { font-family: 'Inter', sans-serif; }
+
+.sidebar-link { 
+    transition: all 0.2s; 
+    border-radius: 8px;
+}
+.sidebar-link.active { 
+    background: linear-gradient(90deg, var(--green-1) 0%, var(--green-2) 100%); 
+    color: white; 
+    box-shadow: 0 4px 6px rgba(0, 184, 148, 0.3);
+}
+.card-shadow { box-shadow: var(--shadow); border-radius: var(--radius); }
+.order-btn-buy { 
+    background: linear-gradient(180deg, var(--green-1), var(--green-2));
+    color: white; font-weight: 700;
+}
+.order-btn-sell { 
+    background: #e74c3c; /* Red */
+    color: white; font-weight: 700;
+}
+
+.custom-scroll::-webkit-scrollbar { width: 6px; }
+.custom-scroll::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+input:focus { border-color: var(--green-1); outline: none; box-shadow: 0 0 0 2px rgba(0, 184, 148, 0.1); }

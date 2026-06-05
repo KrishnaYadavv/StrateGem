@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StrataGem — Login / Register</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div id="mainBox">
+      <input id="User-login" type="checkbox">
+
+      <div class="login-left">
+        <h1>Stratagem</h1>
+        <p>Stocks and Portfolio Management System<br>Simple. Secure. Smart Investing.</p>
+
+        <div class="bullet">📈 Place Buy/Sell Orders</div>
+        <div class="bullet">💰 Manage Cash & Portfolio</div>
+        <div class="bullet">📊 Track Real-time P&L</div>
+      </div>
+
+      <!-- admin form -->
+      <div class="admin-form">
+        <div class="admin-card">
+          <h2>Admin Login</h2>
+          <div class="muted">Enter admin credentials to access the admin panel.</div>
+
+          <input id="adminId" type="text" placeholder="Admin ID">
+          <div class="password-field">
+            <input id="admin-password" type="password" placeholder="Admin Password">
+            <button class="toggle-password" type="button" onclick="togglePasswordVisibility('admin-password')">👁️</button>
+          </div>
+
+          <button id="adminLoginBtn" class="btn">Login as Admin</button>
+          <div>
+            <a id="continueAsUser" class="continue-link">Continue as User →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- right content -->
+      <div class="content">
+        <div class="card">
+
+          <!-- LOGIN -->
+          <div id="loginCard">
+            <h2>Welcome to Stratagem</h2>
+            <div class="muted">Please enter your credentials to continue.</div>
+
+            <input id="loginUserId" type="text" placeholder="Your User ID">
+            <div class="password-field">
+              <input id="user-password" type="password" placeholder="Password">
+              <button class="toggle-password" type="button" onclick="togglePasswordVisibility('user-password')">👁️</button>
+            </div>
+
+            <button id="loginBtn" class="btn">Continue</button>
+
+             <div class="row"> 
+               <input id="admin-login" type="checkbox" style="position:absolute; left:-9999px; opacity:0;">
+              <label for="admin-login" style="font-weight:700; color:var(--muted);">Continue as Administrator</label>
+            </div>
+
+            <div class="row" style="justify-content:space-between;">
+              <span class="muted">Don't have an account?</span>
+              <button id="goToRegister" class="link-green">Create account →</button>
+            </div>
+
+            <div style="margin-top:14px;">
+              <a id="adminLinkVisual" class="link-green">Log in as Administrator →</a>
+            </div>
+          </div>
+
+          <!-- REGISTER -->
+          <div id="registerCard" style="margin-top:8px;">
+            <h2 style="margin-top:6px">Create your account</h2>
+            <div class="muted">Register to get started — pick a secure password.</div>
+
+            <input id="regUserId" type="text" placeholder="Choose a User ID">
+            <input id="regEmail" type="email" placeholder="Email (optional)">
+
+            <div class="password-field">
+              <input id="regPassword" type="password" placeholder="Password">
+              <button class="toggle-password" type="button" onclick="togglePasswordVisibility('regPassword')">👁️</button>
+            </div>
+
+            <div class="password-field">
+              <input id="regPasswordConfirm" type="password" placeholder="Confirm Password">
+              <button class="toggle-password" type="button" onclick="togglePasswordVisibility('regPasswordConfirm')">👁️</button>
+            </div>
+
+            <label style="display:block; margin-bottom:10px;">Role:
+              <select id="regRole" style="margin-left:8px; padding:8px 10px; border-radius:6px;">
+                <option value="user">User</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </label>
+
+            <button id="registerBtn" class="btn">Register</button>
+
+            <div style="text-align:center; margin-top:12px;">
+              <span class="muted">Already have an account?</span>
+              <button id="goToLogin" class="link-green" style="margin-left:8px;">Sign in</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="javascript/login.js"></script>
+</body>
+</html>

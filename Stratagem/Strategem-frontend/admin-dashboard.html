@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrataGem | Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link 
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+ rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-dashboard.css">  
+</head>
+
+<body class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gradient-to-b from-[var(--green-2)] to-[#007a65] text-white flex flex-col p-4">
+    <div class="text-3xl font-bold text-white mb-8 border-b border-green-300/30 pb-4">
+      StrataGem <span class="text-sm font-light block text-green-100">Admin Panel</span>
+    </div>
+
+    <nav class="flex-grow space-y-2">
+      <a href="#" id="nav-overview" class="sidebar-link active flex items-center p-3 rounded-lg" onclick="showModule('overview')">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+        </svg>
+        Overview
+      </a>
+      <a href="#" id="nav-stock-management" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('stock-management')">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M7 7h.01M7 3h5.022c.502 0 1.002.112 1.48.337L20.13 7.828c.5.234.908.577 1.228 1.007.32.43.514.935.514 1.465V18a3 3 0 01-3 3H5a3 3 0
+            01-3-3V6a3 3 0 013-3h2zm6 7c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2v-3h8v3z"></path>
+        </svg>
+        Stock Management
+      </a>
+      <a href="#" id="nav-stock-live-data" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('stock-live-data')">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6M5 11h.01M15 5h.01"></path>
+        </svg>
+        Stock Live Data
+      </a>
+      <a href="#" id="nav-user-monitoring" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('user-monitoring')">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20v-2h2v2h-2zm-2 1h.01M10 
+            12v-1a4 4 0 014-4h.01M4 12V6a4 4 0 014-4h8a4 4 0 014 4v6m-2 4h-4m4 0a6 6 0 00-12
+            0h12z"></path>
+        </svg>
+        User Monitoring
+      </a>
+      <a href="#" id="nav-system-reports" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-green-600/30" onclick="showModule('system-reports')">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 
+            002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0h6m-6 0a2 2 0 002 2h2a2 2 0 002-2v-3a2 2 0
+            00-2-2h-2a2 2 0 00-2 2v3z"></path>
+        </svg>
+        System Reports
+      </a>
+    </nav>
+    
+    <!-- Logout -->
+    <div class="mt-8 pt-4 border-t border-green-300/30">
+        <button onclick="handleLogout()" class="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-2 px-4 rounded-lg transition duration-150 backdrop-blur-sm">
+            Log Out
+        </button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <header class="bg-white shadow-md p-4 flex justify-between items-center z-10">
+      <h1 id="page-title" class="text-2xl font-semibold text-gray-800">Overview</h1>
+      <div class="text-sm text-gray-500">Admin User: <span id="admin-id-display" class="font-medium text-green-600">...</span></div>
+    </header>
+
+    <main class="flex-1 overflow-x-hidden overflow-y-auto custom-scroll p-6">
+
+      <!-- Overview Module -->
+      <div id="overview-module" class="module-content space-y-8">
+        <h2 class="text-2xl font-semibold text-gray-800">Overview</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-yellow-500">
+            <div class="text-sm font-medium text-gray-500">Total Investors</div>
+            <div id="metric-total-investors" class="text-3xl font-bold text-gray-900 mt-1">0</div>
+            <p id="metric-total-investors-sub" class="text-xs text-gray-500 mt-2">Registered investors</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-blue-500">
+            <div class="text-sm font-medium text-gray-500">Total Companies</div>
+            <div id="metric-total-companies" class="text-3xl font-bold text-gray-900 mt-1">0</div>
+            <p id="metric-total-companies-sub" class="text-xs text-gray-500 mt-2">Active stocks listed</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-indigo-500">
+            <div class="text-sm font-medium text-gray-500">Pending Orders</div>
+            <div id="metric-pending-orders" class="text-3xl font-bold text-gray-900 mt-1">0</div>
+            <p id="metric-pending-orders-sub" class="text-xs text-gray-500 mt-2">Orders awaiting execution</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl card-shadow border-l-4 border-green-500">
+            <div class="text-sm font-medium text-gray-500">Total Value Traded</div>
+            <div id="metric-total-value" class="text-3xl font-bold text-gray-900 mt-1">₹ 0.00</div>
+            <p id="metric-total-value-sub" class="text-xs text-gray-500 mt-2">Sum of all transactions</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Top Traded Stocks -->
+          <div class="bg-white p-6 rounded-xl card-shadow">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Top Traded Stocks</h3>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Symbol</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Volume</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sector</th>
+                  </tr>
+                </thead>
+                <tbody id="top-stocks-body" class="bg-white divide-y divide-gray-200">
+                  <tr><td colspan="4" class="px-6 py-4 text-center text-gray-400">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Top Investors -->
+          <div class="bg-white p-6 rounded-xl card-shadow">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Top Investors (Realized P&L)</h3>
+            <ul id="top-investors-list" class="space-y-2">
+              <li class="text-center text-gray-400 text-sm">Loading...</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Stock Management Module -->
+      <div id="stock-management-module" class="module-content hidden space-y-8">
+        <h2 class="text-2xl font-semibold text-gray-800">Stock Management</h2>
+        <div class="bg-white p-6 rounded-xl card-shadow">
+          <h3 class="text-xl font-semibold mb-4 text-gray-700">Add New Stock</h3>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <input id="new-symbol" type="text" placeholder="Symbol (e.g., AAPL)" class="border p-3 rounded-lg col-span-1">
+            <input id="new-name" type="text" placeholder="Company Name" class="border p-3 rounded-lg col-span-1">
+            <input id="new-sector" type="text" placeholder="Sector" class="border p-3 rounded-lg col-span-1">
+            <input id="new-price-init" type="number" step="0.01" value="100.00" placeholder="Initial Price ($)" class="border p-3 rounded-lg col-span-1">
+            <button onclick="addNewStock()" class="btn-primary col-span-1">Add Stock</button>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl card-shadow">
+          <h3 class="text-xl font-semibold mb-4 text-gray-700">All Stocks</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Symbol</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sector</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price ($)</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Change (%)</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="stock-list-body" class="bg-white divide-y divide-gray-200">
+                <tr><td colspan="7" class="px-6 py-4 text-center text-gray-400">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stock Live Data Module -->
+      <div id="stock-live-data-module" class="module-content hidden space-y-8">
+        <h2 class="text-2xl font-semibold text-gray-800">Stock Live Data (US Stocks)</h2>
+        
+        <!-- Info Banner -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+          <p class="text-sm text-blue-900"><strong>Note:</strong> Live data is fetched from AlphaVantage API for <strong>US stocks</strong>. Free tier allows <strong>5 calls per minute</strong> and <strong>max 5 stocks per request</strong>. Data is cached for 1 minute to optimize API usage.</p>
+        </div>
+
+        <!-- Add New Stock Section -->
+        <div class="bg-white p-6 rounded-xl card-shadow">
+          <h3 class="text-xl font-semibold mb-4 text-gray-700">Add New US Stock</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Stock Symbol</label>
+              <input id="add-stock-symbol-search" type="text" placeholder="e.g., AAPL" class="w-full border p-3 rounded-lg uppercase" maxlength="5">
+            </div>
+            <div class="flex items-end">
+              <button onclick="searchStockSymbol()" class="w-full px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-semibold">Search Symbol</button>
+            </div>
+          </div>
+          <div id="stock-search-result" class="mb-4"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+              <input id="add-stock-name" type="text" placeholder="e.g., Apple Inc." class="w-full border p-3 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Sector</label>
+              <input id="add-stock-sector" type="text" placeholder="e.g., Technology" value="Technology" class="w-full border p-3 rounded-lg">
+            </div>
+            <div class="flex items-end">
+              <input id="add-stock-symbol-final" type="hidden">
+              <button onclick="addNewStockFromAlphaVantage()" class="w-full px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">Add Stock</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Stock Selection Panel -->
+        <div class="bg-white p-6 rounded-xl card-shadow">
+          <h3 class="text-xl font-semibold mb-4 text-gray-700">Select Stocks to View Live Data</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-gray-700 mb-2">Available Stocks</label>
+              <div id="stock-selector" class="border border-gray-300 rounded-lg p-4 max-h-64 overflow-y-auto space-y-2 bg-gray-50">
+                <p class="text-gray-400 text-center py-4">Loading US stocks...</p>
+              </div>
+            </div>
+            <div class="flex flex-col justify-between">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Quick Actions</label>
+                <button onclick="selectAllStocks()" class="w-full mb-2 px-3 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm font-medium">Select All</button>
+                <button onclick="deselectAllStocks()" class="w-full mb-4 px-3 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 text-sm font-medium">Deselect All</button>
+              </div>
+              <button onclick="fetchLiveData()" class="w-full px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">Fetch Live Data</button>
+            </div>
+          </div>
+          <p id="selected-count" class="text-sm text-gray-600">Selected: 0 stocks (Max: 5)</p>
+        </div>
+
+        <!-- Live Data Results -->
+        <div id="live-data-results" class="hidden">
+          <div class="bg-white p-6 rounded-xl card-shadow">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Live Stock Data</h3>
+            <p id="fetch-timestamp" class="text-xs text-gray-500 mb-4">Fetched at: -</p>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Symbol</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Current Price ($)</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Change</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Change %</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bid ($)</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ask ($)</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Volume</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">52W High</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">52W Low</th>
+                  </tr>
+                </thead>
+                <tbody id="live-data-body" class="bg-white divide-y divide-gray-200">
+                  <tr><td colspan="9" class="px-6 py-4 text-center text-gray-400">No data</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Monitoring Module -->
+      <div id="user-monitoring-module" class="module-content hidden space-y-8">
+        <h2 class="text-2xl font-semibold text-gray-800">User Monitoring</h2>
+        <div class="bg-white p-6 rounded-xl card-shadow">
+          <h3 class="text-xl font-semibold mb-4 text-gray-700">Registered Users</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User ID</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Wallet Balance (₹)</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="user-monitoring-body" class="bg-white divide-y divide-gray-200">
+                <tr><td colspan="5" class="px-6 py-4 text-center text-gray-400">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Reports Module -->
+      <div id="system-reports-module" class="module-content hidden space-y-8">
+        <h2 class="text-2xl font-semibold text-gray-800">Transaction Reports</h2>
+        <div class="bg-white p-6 rounded-xl card-shadow">
+          <h3 class="text-xl font-semibold mb-4 text-gray-700">Recent Transactions</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Txn ID</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Qty</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                </tr>
+              </thead>
+              <tbody id="transaction-reports-body" class="bg-white divide-y divide-gray-200">
+                <tr><td colspan="7" class="px-6 py-4 text-center text-gray-400">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" style="
+    position:fixed;
+    top:16px;
+    right:16px;
+    padding:10px 16px;
+    border-radius:10px;
+    background:#00b894;
+    color:white;
+    font-size:14px;
+    font-family:Inter,Arial,sans-serif;
+    box-shadow:0 8px 24px rgba(0,0,0,0.18);
+    display:none;
+    z-index:9999;
+  "></div>
+
+  <!-- Edit Price Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl w-full max-w-md card-shadow">
+      <h3 class="text-xl font-semibold mb-4 text-gray-800">Update Stock Price</h3>
+      <div class="space-y-4">
+        <p>Updating price for: <span id="modal-stock-symbol" class="font-bold text-[var(--green-1)]"></span></p>
+        <label class="block text-sm font-medium text-gray-700" for="new-price">New Price ($)</label>
+        <input type="number" step="0.01" id="new-price" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[var(--green-1)] focus:border-[var(--green-1)]">
+      </div>
+      <div class="flex justify-end space-x-4 mt-6">
+        <button onclick="closeModal('edit-modal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100">Cancel</button>
+        <button onclick="saveNewPrice()" class="px-4 py-2 btn-primary rounded-lg">Save Changes</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl w-full max-w-md card-shadow">
+      <h3 class="text-xl font-semibold mb-4 text-red-600">Confirm Stock Deletion</h3>
+      <p id="delete-modal-text" class="mb-6 text-gray-700">Are you sure you want to permanently delete stock <span id="delete-stock-symbol" class="font-bold"></span>? **WARNING: This action cannot be undone and will delete all related trades and holdings.**</p>
+      <div class="flex justify-end space-x-4 mt-6">
+        <button onclick="closeModal('delete-modal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100">Cancel</button>
+        <button id="confirm-delete-btn" onclick="" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">Permanently Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Balance Modal -->
+  <div id="balance-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl w-full max-w-md card-shadow">
+      <h3 class="text-xl font-semibold mb-4 text-gray-800">Edit User Wallet Balance</h3>
+      <div class="space-y-4">
+        <p>User: <span id="modal-user-id" class="font-bold text-blue-600"></span></p>
+        <p>Current Balance: <span id="modal-current-balance" class="font-bold text-gray-700"></span></p>
+        <label class="block text-sm font-medium text-gray-700" for="new-balance">New Balance (₹)</label>
+        <input type="number" step="0.01" id="new-balance" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[var(--green-1)] focus:border-[var(--green-1)]">
+      </div>
+      <div class="flex justify-end space-x-4 mt-6">
+        <button onclick="closeModal('balance-modal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100">Cancel</button>
+        <button id="save-balance-btn" onclick="saveNewBalance()" class="px-4 py-2 btn-primary rounded-lg">Save New Balance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User History/P&L Details Modal -->
+  <div id="user-history-details-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-70 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl w-full max-w-5xl h-5/6 overflow-y-auto card-shadow">
+        <div class="flex justify-between items-center border-b pb-3 mb-4">
+            <h3 class="text-2xl font-semibold text-gray-800">User Activity: <span id="history-modal-user-id" class="text-blue-600"></span></h3>
+            <button onclick="closeModal('user-history-details-modal')" class="text-gray-500 hover:text-gray-900 text-2xl font-bold">&times;</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                <div class="text-sm font-medium text-gray-500">Wallet Cash Balance</div>
+                <div id="user-modal-wallet" class="text-2xl font-bold text-gray-900 mt-1">₹ 0.00</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-blue-500">
+                <div class="text-sm font-medium text-gray-500">Total Portfolio Value</div>
+                <div id="user-modal-portfolio-value" class="text-2xl font-bold text-gray-900 mt-1">₹ 0.00</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-green-500">
+                <div class="text-sm font-medium text-gray-500">Realized P&L</div>
+                <div id="user-modal-realized-pl" class="text-2xl font-bold text-gray-900 mt-1">₹ 0.00</div>
+            </div>
+        </div>
+
+        <h4 class="text-xl font-semibold mb-3 text-gray-700">Holdings (Portfolio)</h4>
+        <div class="overflow-x-auto mb-6">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Symbol</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Avg Buy Price</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Current Value</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unrealized P&L</th>
+                    </tr>
+                </thead>
+                <tbody id="user-modal-holdings-body" class="bg-white divide-y divide-gray-200">
+                    <tr><td colspan="5" class="px-4 py-3 text-center text-gray-400">Loading holdings...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4 class="text-xl font-semibold mb-3 text-gray-700">Transaction History</h4>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Txn ID</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="user-modal-history-body" class="bg-white divide-y divide-gray-200">
+                    <tr><td colspan="6" class="px-4 py-3 text-center text-gray-400">Loading history...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+  </div>
+  
+  <!-- Delete User Confirmation Modal -->
+  <div id="delete-user-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl w-full max-w-md card-shadow">
+      <h3 class="text-xl font-semibold mb-4 text-red-600">Confirm User Deletion</h3>
+      <p id="delete-user-modal-text" class="mb-6 text-gray-700">Are you sure you want to permanently delete user <span id="delete-user-id-span" class="font-bold"></span>? **WARNING: This will remove all their data, holdings, and transactions.**</p>
+      <div class="flex justify-end space-x-4 mt-6">
+        <button onclick="closeModal('delete-user-modal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100">Cancel</button>
+        <button id="confirm-delete-user-btn" onclick="" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">Permanently Delete User</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="javascript/admin.js"></script>
+</body>
+</html>

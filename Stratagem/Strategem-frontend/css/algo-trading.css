@@ -1,0 +1,240 @@
+/* =====================================================
+   algo-trading.css  — Algo Studio Module Styles
+   Matches the StrataGem green theme from user-dashboard.css
+   ===================================================== */
+
+/* ---- Header Banner ---- */
+.algo-header-banner {
+    background: linear-gradient(135deg, var(--green-2) 0%, #005a4a 100%);
+    box-shadow: 0 8px 24px rgba(0, 163, 122, 0.25);
+}
+
+.algo-ai-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ---- Form Elements ---- */
+.algo-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.algo-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    background: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: #111827;
+}
+
+.algo-input:focus {
+    border-color: var(--green-1);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.12);
+    background: #fff;
+}
+
+.algo-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: #374151;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.15s;
+}
+
+.algo-checkbox-label:hover {
+    background: var(--soft-green);
+}
+
+.algo-checkbox {
+    accent-color: var(--green-1);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* ---- Action Buttons ---- */
+.algo-btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, var(--green-1), var(--green-2));
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(0, 184, 148, 0.3);
+}
+
+.algo-btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.algo-btn-primary:active { transform: translateY(0); }
+.algo-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.algo-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #1e40af;
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.algo-btn-secondary:hover { opacity: 0.88; }
+.algo-btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.algo-btn-outline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: white;
+    color: var(--green-2);
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-radius: 10px;
+    border: 2px solid var(--green-1);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.algo-btn-outline:hover { background: var(--soft-green); }
+.algo-btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Status Bar ---- */
+.algo-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(90deg, var(--soft-green), #fff);
+    border: 1.5px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--green-2);
+}
+
+.algo-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #a7f3d0;
+    border-top-color: var(--green-1);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Metric Cards ---- */
+.algo-metric-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+}
+
+.algo-metric-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.algo-metric-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.2;
+}
+
+/* ---- Badges ---- */
+.algo-warning-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.algo-success-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--soft-green);
+    border: 1px solid #6ee7b7;
+    color: var(--green-2);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+/* ---- Signal Table Badges ---- */
+.signal-buy {
+    display: inline-flex;
+    align-items: center;
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.signal-sell {
+    display: inline-flex;
+    align-items: center;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+}

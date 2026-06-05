@@ -1,0 +1,233 @@
+:root{
+    --green-1: #00b894;
+    --green-2: #00a37a;
+    --soft-green: #ecfff7;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --radius: 12px;
+    --shadow: 0 12px 36px rgba(0,0,0,0.08);
+    --link-green: #0aa36f;
+    --toast-bg: rgba(17,24,39,0.95);
+    --toast-success: #10b981;
+    --toast-error: #ef4444;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:28px;
+    min-height:100vh;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Inter, Arial, sans-serif;
+  }
+
+  .wrap{ width:1180px; max-width:95%; }
+
+  /* container */
+  #mainBox{
+    width:100%;
+    height:620px;
+    background:var(--card);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    position:relative;
+    display:flex;
+  }
+
+  .login-left{
+    position:absolute;
+    left:0; top:0;
+    width:55%; height:100%;
+    padding:80px 72px;
+    background:linear-gradient(135deg,var(--green-1),var(--green-2));
+    color:white;
+    z-index:5; /* ensure above admin-form when sliding */
+    transition: transform 0.65s cubic-bezier(.2,.9,.2,1), box-shadow .35s ease;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:18px;
+  }
+  .admin-active .login-left{
+    transform:translateX(90%);
+    box-shadow:0 30px 60px rgba(0,0,0,0.22);
+  }
+  .login-left h1{ font-size:4rem; margin:0; font-weight:700; letter-spacing:-1px; margin-bottom:45px; }
+  .login-left p{ margin:0; font-size:1.05rem; max-width:420px; line-height:1.45; opacity:0.95; }
+  .bullet{ display:flex; align-items:center; gap:12px; margin-top:10px; font-weight:600; opacity:0.95; }
+
+  .admin-form{
+    position:absolute;
+    left:0; top:0;
+    width:55%; height:100%;
+    background:var(--soft-green);
+    padding:80px 72px;
+    z-index:3;
+    opacity:0; 
+    pointer-events:none;
+    transition: opacity .35s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .admin-active .admin-form{ 
+    opacity:1; 
+    pointer-events:all; 
+  }
+
+  .admin-card{
+    width:84%;
+    background:transparent;
+    padding:6px;
+  }
+  .admin-card h2{ color: #0a6a3f; margin:0 0 6px 0; font-size:28px; }
+  .admin-card .muted{ color: #14794f; margin-bottom:16px; }
+
+  /* right content */
+  .content{
+    margin-left:55%;
+    width:45%;
+    padding:72px 64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .card{
+    width:100%;
+    padding:18px 22px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 6px 20px rgba(11,33,45,0.04);
+  }
+
+  h2{ margin:0 0 8px 0; font-size:28px; font-weight:700; }
+  .muted{ color:var(--muted); margin-bottom:14px; font-size:14px; margin-top:15px; }
+
+  input, select {
+    width:100%;
+    padding:12px 14px;
+    border-radius:8px;
+    border:1px solid #e6eef0;
+    margin-bottom:12px;
+    font-size:15px;
+    background:#fbfbfb;
+    transition: border-color 0.2s ease;
+  }
+  input:focus, select:focus {
+    outline:none;
+    border-color:var(--green-1);
+    box-shadow:0 0 0 3px rgba(0,184,148,0.1);
+  }
+  .password-field{ position:relative; display:flex; align-items:center; }
+  .password-field .toggle-password{
+    position:absolute; 
+    right:12px; 
+    top:50%; 
+    transform:translateY(-50%);
+    background:none; 
+    border:none; 
+    cursor:pointer; 
+    font-size:16px; 
+    color:#6b7280;
+    padding:4px;
+  }
+
+  .btn{
+    width:100%; 
+    padding:12px 14px; 
+    border-radius:10px; 
+    background:linear-gradient(180deg,var(--green-1),var(--green-2));
+    color:white; 
+    border:none; 
+    font-weight:700; 
+    font-size:15px; 
+    cursor:pointer;
+    box-shadow: 0 8px 22px rgba(6,129,94,0.08);
+    transition: all 0.2s ease;
+  }
+  .btn:hover { transform:translateY(-1px); box-shadow: 0 10px 25px rgba(6,129,94,0.12); }
+  .btn:active{ transform:translateY(1px); box-shadow: 0 4px 12px rgba(6,129,94,0.08); }
+
+  .row{ display:flex; align-items:center; gap:12px; margin-top:8px; color:var(--muted); }
+  .link-green {
+    color: var(--link-green);
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+    border: none;
+    background: none;
+    padding:0;
+    font-size:15px;
+    transition: color 0.2s ease;
+  }
+  .link-green:hover { color:var(--green-2); }
+
+  .continue-link {
+    display:inline-block;
+    margin-top:35px;
+    color:var(--link-green);
+    font-weight:700;
+    cursor:pointer;
+    text-decoration:none;
+    transition: color 0.2s ease;
+  }
+  .continue-link:hover { color:var(--green-2); }
+
+  #User-login { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+
+  #registerCard{ display:none; }
+
+  @media (max-width:920px){
+    body{padding:18px;}
+    #mainBox{flex-direction:column;height:auto;}
+    .login-left,.admin-form{ position:relative; width:100%; transform:none !important; padding:36px; }
+    .content{ margin-left:0; width:100%; padding:28px; }
+    .login-left h1{ font-size:2.2rem; margin-bottom:25px; }
+  }
+
+  .toast-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    pointer-events: none; 
+  }
+  .toast {
+    min-width: 220px;
+    max-width: 360px;
+    background: var(--toast-bg);
+    color: white;
+    padding: 12px 14px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.45);
+    display:flex;
+    gap:10px;
+    align-items:center;
+    pointer-events: auto; /* allow interaction with toast itself */
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+    transition: opacity 240ms ease, transform 240ms ease;
+    font-size: 14px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0) scale(1); }
+  .toast .icon {
+    width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700;
+    flex: 0 0 36px;
+  }
+  .toast.success .icon { background: rgba(16,185,129,0.12); color: var(--toast-success); }
+  .toast.error .icon { background: rgba(239,68,68,0.12); color: var(--toast-error); }
+  .toast .text { flex:1; line-height:1.2; }
+  .toast .close {
+    cursor:pointer; opacity:0.8; border:none; background:none; color:inherit; font-size:18px;
+    transition: opacity 0.2s ease;
+  }
+  .toast .close:hover { opacity:1; }
